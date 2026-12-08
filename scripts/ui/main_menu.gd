@@ -109,7 +109,7 @@ func _station_row(info: Dictionary, at: Vector2) -> Button:
 	row.add_child(line)
 	var score_text := "best %d" % roundi(best) if Save.plays.has(id) else ""
 	var score := Style.label(score_text, 14, Style.CREAM if Save.plays.has(id) else Style.MUTED, Style.mono())
-	score.position = Vector2(306, 17)
+	score.position = Vector2(292, 17)
 	score.size = Vector2(90, 20)
 	score.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	score.mouse_filter = Control.MOUSE_FILTER_IGNORE
