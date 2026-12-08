@@ -4,7 +4,7 @@ extends Control
 ## The station list doubles as the progress screen: each row shows the best
 ## score and the cups earned, so there is no separate "stats" page to find.
 
-const CREDIT := "Music: \"Lobby Time\" by Kevin MacLeod (incompetech.com), CC BY 4.0"
+const CREDIT := "Music: \"Lobby Time\" and \"Bossa Antigua\" by Kevin MacLeod (incompetech.com), CC BY 4.0"
 
 
 func _ready() -> void:
@@ -126,8 +126,8 @@ func _build_footer() -> void:
 	_volume_slider("Music", Vector2(84, 640), Save.music_volume, func(v: float) -> void: Save.music_volume = v)
 	_volume_slider("Effects", Vector2(330, 640), Save.sfx_volume, func(v: float) -> void: Save.sfx_volume = v)
 	var credit := Style.label(CREDIT, 13, Style.MUTED)
-	credit.position = Vector2(680, 640)
-	credit.size = Vector2(520, 20)
+	credit.position = Vector2(600, 640)
+	credit.size = Vector2(600, 20)
 	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(credit)
 

@@ -50,6 +50,6 @@ Open the folder in Godot 4.4 or newer and press F5. Export presets for Web and W
 
 Game design, code and art by Jaineil Rana. Part of [The Coffee Collection](https://github.com/JaiGod/coffee-collection).
 
-- Music: "Lobby Time" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+- Music: "Lobby Time" and "Bossa Antigua" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
 - Fonts: Fraunces, Inter and DM Mono, each under the SIL Open Font License (texts in `assets/fonts/`).
 - Engine: Godot Engine (MIT).

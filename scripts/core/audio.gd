@@ -7,12 +7,17 @@ extends Node
 ## recording loaded from assets/audio.
 
 const RATE := 22050
-const MUSIC_PATH := "res://assets/audio/lobby_time.mp3"
+## The café playlist. Tracks alternate, so the music never just stops.
+const PLAYLIST := ["res://assets/audio/lobby_time.mp3", "res://assets/audio/bossa_antigua.mp3"]
 
 var _sfx := {}                      # name -> AudioStreamWAV
 var _pool: Array[AudioStreamPlayer] = []
 var _loops := {}                    # name -> AudioStreamPlayer
 var _music: AudioStreamPlayer
+var _track := -1
+var _track_time := 0.0
+var _track_length := 0.0
+var _music_started := false
 var _rng := RandomNumberGenerator.new()
 
 
@@ -40,12 +45,48 @@ func _ready() -> void:
 	_music = AudioStreamPlayer.new()
 	_music.bus = "Music"
 	add_child(_music)
-	if ResourceLoader.exists(MUSIC_PATH):
-		var stream = load(MUSIC_PATH)
-		stream.loop = true
-		_music.stream = stream
-		_music.play()
+	_music.finished.connect(_on_track_finished)
 	apply_volumes()
+	# Browsers keep audio suspended until the first click or key press, so
+	# on the web the playlist starts on that first input instead of now.
+	if not OS.has_feature("web"):
+		_next_track()
+
+
+func _input(event: InputEvent) -> void:
+	if _music_started:
+		return
+	if (event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch) and event.is_pressed():
+		_next_track()
+
+
+func _process(delta: float) -> void:
+	# The web export plays music as a one-shot sample that ignores the loop
+	# flag, so the playlist advances on its own clock as well as on the
+	# `finished` signal. Whichever fires first wins.
+	if _music_started:
+		_track_time += delta
+		if _track_length > 0.0 and _track_time > _track_length + 1.0:
+			_next_track()
+
+
+func _on_track_finished() -> void:
+	if _track_time > 5.0:
+		_next_track()
+
+
+func _next_track() -> void:
+	_music_started = true
+	_track = (_track + 1) % PLAYLIST.size()
+	_track_time = 0.0
+	var path: String = PLAYLIST[_track]
+	if not ResourceLoader.exists(path):
+		_track_length = 0.0
+		return
+	var stream: AudioStream = load(path)
+	_track_length = stream.get_length()
+	_music.stream = stream
+	_music.play()
 
 
 func apply_volumes() -> void:
