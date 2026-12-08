@@ -1,0 +1,39 @@
+; Engine configuration file.
+; Dial In: a bean-to-cup coffee game. Open this folder in Godot 4.4 or newer.
+
+config_version=5
+
+[application]
+
+config/name="Dial In"
+config/description="Take one coffee from green bean to finished cup: sort, roast, pull and pour."
+config/version="1.0.0"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/bg_color=Color(0.071, 0.043, 0.027, 1)
+boot_splash/show_image=false
+config/icon="res://assets/icon.svg"
+
+[autoload]
+
+Save="*res://scripts/core/save.gd"
+Audio="*res://scripts/core/audio.gd"
+Game="*res://scripts/core/game.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=false
+environment/defaults/default_clear_color=Color(0.071, 0.043, 0.027, 1)
